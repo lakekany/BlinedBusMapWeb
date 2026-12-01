@@ -23,7 +23,7 @@ const $ = id => document.getElementById(id);
 
 const API_BASE = "https://api.heigit.org";
 
-let apiKey = sessionStorage.getItem("ors_api_key") || "";
+
 
 let currentPosition = null;
 let currentMarker = null;
