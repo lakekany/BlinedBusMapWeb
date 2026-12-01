@@ -23,6 +23,7 @@ html, body {
 #map {
     position: fixed;
     inset: 0;
+    background: #e3e8e5;
     z-index: 0;
 }
 
@@ -32,34 +33,36 @@ button, input {
 }
 
 button {
-    cursor: pointer;
     border: 2px solid transparent;
     border-radius: 12px;
     min-height: 48px;
     background: var(--primary);
     color: var(--button-text);
     font-weight: bold;
+    cursor: pointer;
 }
 
 button:focus-visible,
 input:focus-visible {
-    outline: 4px solid #ff9800;
+    outline: 4px solid #ed8700;
     outline-offset: 3px;
 }
 
-#searchBox {
+/* 상단 검색창 */
+
+#searchForm {
     position: fixed;
-    top: 15px;
+    top: 16px;
     left: 50%;
     transform: translateX(-50%);
     width: 92%;
-    max-width: 600px;
+    max-width: 650px;
     display: flex;
     gap: 8px;
     padding: 8px;
-    background: var(--panel);
     border-radius: 15px;
-    box-shadow: 0 3px 12px #0003;
+    background: var(--panel);
+    box-shadow: 0 3px 12px #0004;
     z-index: 1000;
 }
 
@@ -73,28 +76,32 @@ input:focus-visible {
     color: var(--text);
 }
 
-#searchBox button {
+#searchForm button {
     padding: 0 18px;
 }
+
+/* 오른쪽 접근성 버튼 */
 
 #controls {
     position: fixed;
     top: 100px;
-    right: 15px;
+    right: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    z-index: 1000;
+    gap: 8px;
+    z-index: 1100;
 }
 
 #controls button {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 50px;
+    border: 1px solid #777;
     background: var(--panel);
     color: var(--text);
-    border: 1px solid #777;
     box-shadow: 0 2px 8px #0003;
 }
+
+/* 안내창 */
 
 #guidePanel {
     position: fixed;
@@ -103,36 +110,39 @@ input:focus-visible {
     transform: translateX(-50%);
     width: 90%;
     max-width: 600px;
-    max-height: 35vh;
+    max-height: 30vh;
     overflow-y: auto;
+    background: var(--panel);
     padding: 15px;
     border-radius: 15px;
-    background: var(--panel);
-    box-shadow: 0 3px 12px #0003;
+    box-shadow: 0 3px 12px #0004;
     z-index: 1000;
 }
 
 #status {
     line-height: 1.6;
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 #results button {
     display: block;
     width: 100%;
     margin-top: 8px;
-    padding: 10px;
+    padding: 12px;
     text-align: left;
 }
 
 #repeatBtn {
-    margin-top: 10px;
     padding: 8px 15px;
+    margin-top: 12px;
 }
+
+/* 마이크 */
 
 #voiceArea {
     position: fixed;
-    bottom: 30px;
+    bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -142,18 +152,9 @@ input:focus-visible {
     z-index: 1000;
 }
 
-#voiceArea span {
-    background: var(--panel);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 5px 12px;
-    white-space: nowrap;
-    font-weight: bold;
-}
-
 #micBtn {
-    width: 82px;
-    height: 82px;
+    width: 84px;
+    height: 84px;
     border-radius: 50%;
     border: 3px solid white;
     box-shadow: 0 4px 12px #0004;
@@ -163,7 +164,19 @@ input:focus-visible {
 
 #micBtn.listening {
     background: #c62828;
+    color: white;
 }
+
+#voiceArea span {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+/* 고대비 모드 */
 
 body.high-contrast {
     --panel: #000000;
@@ -172,17 +185,17 @@ body.high-contrast {
     --button-text: #000000;
 }
 
-body.high-contrast #map {
+body.high-contrast .leaflet-tile-pane {
     filter: grayscale(1) invert(1) contrast(1.5);
 }
 
-body.high-contrast button,
-body.high-contrast input,
 body.high-contrast #guidePanel,
-body.high-contrast #searchBox {
+body.high-contrast #searchForm,
+body.high-contrast button,
+body.high-contrast input {
     border: 2px solid #ffff00;
 }
 
 .leaflet-control-attribution {
-    font-size: 10px;
+    font-size: 11px;
 }
